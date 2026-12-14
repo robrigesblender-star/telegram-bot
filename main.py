@@ -20,7 +20,19 @@ from aiogram.types import Message
 BOT_TOKEN = os.getenv("BOT_TOKEN", "9102507894:AAGh03wXgx6XHBwvUDIEcyNNegjZGLQgywM")
 DB_PATH = os.getenv("MLB_DB_PATH", "mlbb.bot.db")
 PORT = int(os.getenv("PORT", "8080"))
-
+def init_db():
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS profiles (
+            user_id INTEGER PRIMARY KEY,
+            nickname TEXT,
+            hero TEXT,
+            rank TEXT
+        )
+    ''')
+    conn.commit()
+    conn.close()
 logging.basicConfig(level=logging.INFO)
 router = Router()
 
@@ -58,4 +70,7 @@ async def main():
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
+
+init_db()
+
     asyncio.run(main())
