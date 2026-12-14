@@ -52,6 +52,23 @@ HEROES_CATEGORIES = {
 # =======================
 # ХЕНДЛЕРЫ
 # =======================
+@router.message(Command("create"))
+async def cmd_create(message: Message):
+    user_id = message.from_user.id
+    nickname = message.from_user.first_name
+    hero = "Альфа"
+    rank = "Епік"
+
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute('''
+        INSERT OR REPLACE INTO profiles (user_id, nickname, hero, rank)
+        VALUES (?, ?, ?, ?)
+    ''', (user_id, nickname, hero, rank))
+    conn.commit()
+    conn.close()
+
+    await message.answer("Профіль створено! Твій герой — Альфа, а ранг — Епік.")
 
 @router.message(Command("start"))
 async def cmd_start(message: Message):
