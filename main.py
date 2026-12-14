@@ -56,8 +56,8 @@ HEROES_CATEGORIES = {
 async def cmd_create(message: Message):
     user_id = message.from_user.id
     nickname = message.from_user.first_name
-    hero = "Альфа"
-    rank = "Епік"
+    hero = ""
+    rank = ""
 
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
@@ -68,7 +68,7 @@ async def cmd_create(message: Message):
     conn.commit()
     conn.close()
 
-    await message.answer("Профіль створено! Твій герой — Альфа, а ранг — Епік.")
+    await message.answer("Профіль створено!")
 
 @router.message(Command("start"))
 async def cmd_start(message: Message):
