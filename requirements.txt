@@ -1,2 +1,2 @@
-pyogram
+pyrogram
 pymongo
