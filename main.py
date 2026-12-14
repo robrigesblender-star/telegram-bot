@@ -17,7 +17,7 @@ from aiogram.types import Message
 # КОНФИГУРАЦИЯ
 # =======================
 
-BOT_TOKEN = os.getenv("BOT_TOKEN", "ВАШ_ТОКЕН_БОТА")
+BOT_TOKEN = os.getenv("BOT_TOKEN", "9102507894:AAGh03wXgx6XHBwvUDIEcyNNegjZGLQgywM")
 DB_PATH = os.getenv("MLB_DB_PATH", "mlbb.bot.db")
 PORT = int(os.getenv("PORT", "8080"))
 
