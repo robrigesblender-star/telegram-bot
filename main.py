@@ -22,7 +22,7 @@ from aiogram.types import (
 # ==============================================================================
 # КОНФИГУРАЦИЯ
 # ==============================================================================
-BOT_TOKEN = os.getenv("BOT_TOKEN", "ВСТАВЬТЕ_ВАШ_ТОКЕН_ОТ_BOTFATHER")
+BOT_TOKEN = os.getenv("BOT_TOKEN", "9102507894:AAGh03wXgx6XHBwvUDIEcyNNegjZGLQgywM")
 DB_PATH = os.getenv("MLBB_DB_PATH", "mlbb_bot.db")
 PORT = int(os.getenv("PORT", "8080"))
 
