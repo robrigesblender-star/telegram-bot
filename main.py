@@ -134,3 +134,4 @@ HEROES: dict[str, dict[str, Any]] = {
         "role": "Танк / Поддержка",
         "spell": "Вспышка (Flicker)",
         "emblem": "Поддержка: Проворство + Тяга к победе + Фокусировка",
+asyncio.run(dp.start_polling(bot))
