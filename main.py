@@ -33,7 +33,7 @@ def init_db():
 logging.basicConfig(level=logging.INFO)
 router = Router()
 async def handle(request):
-return web.Response(text="Bot is running")
+    return web.Response(text="Bot is running")
 async def start_web_server():
 app = web.Application()
 app.router.add_get("/", handle)
