@@ -1,10 +1,7 @@
 import asyncio
-import html
-import logging
 import os
-import random
-import sqlite3
-import time
+import aiohttp
+from aiohttp import web
 from typing import Any, Optional
 
 from aiogram import Bot, Dispatcher, F, Router
@@ -35,6 +32,15 @@ def init_db():
     conn.close()
 logging.basicConfig(level=logging.INFO)
 router = Router()
+async def handle(request):
+return web.Response(text="Bot is running")
+async def start_web_server():
+app = web.Application()
+app.router.add_get("/", handle)
+runner = web.AppRunner(app)
+await runner.setup()
+site = web.TCSite(runner, "0.0.0.0", 8080)
+await site.start()
 
 # =======================
 # БАЗА ГЕРОЕВ MLBB
@@ -84,6 +90,7 @@ async def main():
     dp.include_router(router)
     
     await bot.delete_webhook(drop_pending_updates=True)
+    await start\_web\_server()
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
